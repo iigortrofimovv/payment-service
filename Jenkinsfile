@@ -19,7 +19,7 @@ pipeline {
 
         stage('Checkout') {
             when {
-                changeRequest target: 'master'
+                changeRequest target: 'main'
             }
             steps {
                 echo "Building Pull Request #${env.CHANGE_ID}"
@@ -33,7 +33,7 @@ pipeline {
 
         stage('Code Quality') {
             when {
-                changeRequest target: 'master'
+                changeRequest target: 'main'
             }
             steps {
                 echo 'Running Checkstyle and code quality checks...'
@@ -44,7 +44,7 @@ pipeline {
 
         stage('Build') {
             when {
-                changeRequest target: 'master'
+                changeRequest target: 'main'
             }
             steps {
                 echo 'Building application...'
@@ -55,7 +55,7 @@ pipeline {
 
         stage('Unit Tests') {
             when {
-                changeRequest target: 'master'
+                changeRequest target: 'main'
             }
             steps {
                 echo 'Running unit tests...'
@@ -74,7 +74,7 @@ pipeline {
 
         stage('Docker Build') {
             when {
-                changeRequest target: 'master'
+                changeRequest target: 'main'
             }
             steps {
                 script {
@@ -90,7 +90,7 @@ pipeline {
 
         stage('Docker Push') {
             when {
-                changeRequest target: 'master'
+                changeRequest target: 'main'
             }
             steps {
                 script {
